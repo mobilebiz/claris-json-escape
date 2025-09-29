@@ -1,0 +1,11 @@
+project:
+    name: json-escape
+instance:
+    name: dev
+    runtime: nodejs22
+    region: aws.apse1
+    application-id:
+    entrypoint: [npm, run, start]
+debug:
+    application-id:
+    entrypoint: [npm, run, start]
