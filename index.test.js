@@ -23,10 +23,11 @@ describe('POST /execute', () => {
         company_id: 'No results were found.',
         company_name: ''
       }],
-      phone_no: '07013684016',
+      phone_no: '070XXXXXXXX',
       seq_no: 3,
       status: 'OK',
-      text: ''
+      text: '',
+      textCount: 0
     });
   });
 
@@ -47,7 +48,7 @@ describe('POST /execute', () => {
       })
       .expect(200);
 
-    expect(response.body.text).toEqual('該当するブースは以下のとおりです。\n1. 会社A\n2. 会社B\n3. 会社C');
+    expect(response.body.text).toEqual('該当するブースは以下のとおりです。\n1. 会社A\n2. 会社B\n3. 会社C\nhttps://fmtest.work/fmi/webd/CC25_Information?homeurl=https://www.claris.com/ja&script=ShowGuide&param=3');
   });
 
   test('should return 400 when resultParameter is missing', async () => {

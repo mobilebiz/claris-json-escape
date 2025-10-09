@@ -20,9 +20,16 @@ app.post('/execute', async (req, res) => {
 
   // Generate text from companies array
   let text = '';
+  let textCount = 0;
+  let hasNoResults = false;
+
   if (obj.companies && Array.isArray(obj.companies)) {
     // Check if any company has "No results were found." as company_id
-    const hasNoResults = obj.companies.some(company => company.company_id === 'No results were found.');
+    hasNoResults = obj.companies.some(company => company.company_id === 'No results were found.');
+
+    if (!hasNoResults) {
+      textCount = obj.companies.length;
+    }
 
     if (!hasNoResults) {
       text = '該当するブースは以下のとおりです。';
@@ -32,8 +39,17 @@ app.post('/execute', async (req, res) => {
     }
   }
 
+  // Generate map link
+  let mapLink = '';
+  if (!hasNoResults) {
+    mapLink = `\nhttps://cc25ivr.filemaker-learning.asia/fmi/webd/CC25_Information?homeurl=https://www.claris.com/ja&script=ShowGuide&param=${obj.seq_no}`;
+  }
+
   // Add text parameter to the parsed JSON
-  obj.text = text;
+  obj.text = text + mapLink;
+
+  // Add textCount parameter to the parsed JSON
+  obj.textCount = textCount;
 
   res.send(obj);
 });
