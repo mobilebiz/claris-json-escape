@@ -21,9 +21,9 @@ app.post('/execute', async (req, res) => {
   // Generate text from companies array
   let text = '';
   let textCount = 0;
-  let hasNoResults = false;
+  let hasNoResults = obj.status === 'NONE'; // ステータスがNONEの場合は、No results were found.として扱う
 
-  if (obj.companies && Array.isArray(obj.companies)) {
+  if (obj.companies && Array.isArray(obj.companies) && !hasNoResults) {
     // Check if any company has "No results were found." as company_id
     hasNoResults = obj.companies.some(company => company.company_id === 'No results were found.');
 
